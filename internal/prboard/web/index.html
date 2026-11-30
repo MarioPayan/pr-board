@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PR Board</title>
 <script>try{const t=localStorage.getItem("pr-board-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600&display=swap">
 <style>
+/* the fonts ship inside the binary (web/fonts, OFL), so the page makes no
+   outside request; each is one variable Latin file, other scripts fall back */
+@font-face{font-family:"Inter";font-weight:400 700;font-display:swap;src:url(/fonts/inter/Inter-latin.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500 600;font-display:swap;src:url(/fonts/jetbrains-mono/JetBrainsMono-latin.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:600;font-display:swap;src:url(/fonts/space-grotesk/SpaceGrotesk-latin.woff2) format("woff2")}
 /* each colour token is defined once as light-dark(light, dark); color-scheme
    picks the side: the OS by default, or data-theme on <html> (the theme
    switch). Registered as colours so their computed values are resolved. */
@@ -28,7 +31,7 @@
   --bg:light-dark(#f4f5f8,#11141a);--surface:light-dark(#fff,#1a1e26);--fg:light-dark(#1a2030,#e5e8ee);--muted:light-dark(#5f6778,#9aa2b1);
   --line:light-dark(#d9dde5,#2c323d);--trunk:light-dark(#3a4256,#aab3c5);--shade:light-dark(rgba(15,20,30,.38),rgba(0,0,0,.55));--lift:light-dark(rgba(15,20,30,.16),rgba(0,0,0,.5));
   --green:light-dark(#1e8a4c,#4fcf86);--amber:light-dark(#a87406,#e8b44a);--red:light-dark(#c2352b,#ff7b70);--purple:light-dark(#7a4bd1,#b08cff);--focus:light-dark(#2f62d0,#7ea2ff);
-  --display:"Space Grotesk",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+  --display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
 :root[data-theme="light"]{color-scheme:light}
 :root[data-theme="dark"]{color-scheme:dark}
 *{box-sizing:border-box}

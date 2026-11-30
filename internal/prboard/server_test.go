@@ -8,7 +8,9 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"path"
 	"path/filepath"
+	"regexp"
 	"strconv"
 	"strings"
 	"sync/atomic"
@@ -62,6 +64,40 @@ func TestGuard(t *testing.T) {
 				t.Errorf("got %d want %d (%s)", w.Code, c.want, strings.TrimSpace(w.Body.String()))
 			}
 		})
+	}
+}
+
+// TestPageLocalOnly: the page names no other host, in its HTML or its CSP,
+// and every font it asks for is served from the binary with its license.
+func TestPageLocalOnly(t *testing.T) {
+	s := &Server{port: 4321}
+	s.init()
+	s.store = &Store{}
+	get := func(path string) *httptest.ResponseRecorder {
+		r := httptest.NewRequest("GET", path, nil)
+		r.Host = "127.0.0.1:4321"
+		w := httptest.NewRecorder()
+		s.Handler().ServeHTTP(w, r)
+		return w
+	}
+	page := get("/")
+	for _, text := range []string{page.Body.String(), page.Header().Get("Content-Security-Policy")} {
+		if m := regexp.MustCompile(`(?i)https?://[^\s"')<>]+`).FindString(text); m != "" {
+			t.Errorf("page refers to another host: %s", m)
+		}
+	}
+	fonts := regexp.MustCompile(`url\((/fonts/[^)]+\.woff2)\)`).FindAllStringSubmatch(page.Body.String(), -1)
+	if len(fonts) != 3 {
+		t.Fatalf("want 3 font files, got %v", fonts)
+	}
+	for _, f := range fonts {
+		if w := get(f[1]); w.Code != 200 || w.Header().Get("Content-Type") != "font/woff2" || w.Body.Len() < 10000 {
+			t.Errorf("%s: %d %q %d bytes", f[1], w.Code, w.Header().Get("Content-Type"), w.Body.Len())
+		}
+		lic := path.Join(path.Dir(f[1]), "OFL.txt")
+		if w := get(lic); w.Code != 200 || !strings.Contains(w.Body.String(), "SIL Open Font License") {
+			t.Errorf("%s: %d", lic, w.Code)
+		}
 	}
 }
 

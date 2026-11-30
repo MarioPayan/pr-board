@@ -7,7 +7,7 @@ go install github.com/MarioPayan/pr-board/cmd/pr-board@latest   # into $GOBIN, o
 GOBIN=$HOME/.local/bin go install ./cmd/pr-board              # or from a clone
 ```
 
-Needs Go 1.26 (the version in `go.mod`), `gh` logged in (`gh auth status`) and, for the session check-in and cleanup's live-session check, `claude` on `PATH`. There are no prebuilt binaries yet.
+Needs Go 1.26 (the version in `go.mod`), `gh` logged in (`gh auth status`) and, for the session check-in and cleanup's live-session check, `claude` on `PATH`. Prebuilt binaries for Linux and macOS (amd64, arm64) are on each [GitHub release](https://github.com/MarioPayan/pr-board/releases/latest); they still need `gh`.
 
 The Claude Code plugin lives in `plugin/`; the repository root is a one-plugin marketplace:
 
